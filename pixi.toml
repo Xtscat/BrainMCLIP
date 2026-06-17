@@ -1,0 +1,49 @@
+[project]
+name = "fMRI2img"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[system-requirements]
+cuda = "12.1"
+
+[dependencies]
+python = ">=3.10,<3.13"
+git = "*"
+natsort = ">=8.4.0,<9"
+ruff = ">=0.11.8,<0.12"
+jedi-language-server = ">=0.45.1,<0.46"
+
+[pypi-dependencies]
+# pytorch
+torch = { version = "==2.3.1", index = "https://download.pytorch.org/whl/cu121" }
+torchvision = { version = "==0.18.1", index = "https://download.pytorch.org/whl/cu121" }
+kornia = "*"
+pytorch-msssim = "*"
+
+# other packages
+accelerate = "*"
+diffusers = "==0.13.1"
+ftfy = "*"
+h5py = "*"
+huggingface_hub = "==0.24.*"
+info-nce-pytorch = "*"
+jupyterlab = "*"
+matplotlib = "*"
+nibabel = "*"
+nilearn = "*"
+pandas = "*"
+pip = "*"
+pycocotools = "*"
+pycortex = "*"
+pysurfer = "*"
+regex = "*"
+scikit-image = "*"
+scikit-learn = "*"
+scipy = "*"
+setuptools = "*"
+transformers = "==4.37.*"
+tqdm = "*"
+wandb = "*"
+
+[tasks]
+install-clip = "pip install --no-deps git+https://github.com/openai/CLIP.git"
